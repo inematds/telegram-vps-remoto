@@ -28,6 +28,33 @@ Guia (o que é, como funciona e como começar): **https://inematds.github.io/tel
 | Na língua do dono | A IA responde na língua em que você escreve; só as frases fixas ("Confirma? (sim/não)", "Este bot é privado.") ficam em português. |
 | Auditoria | Pedido, proposta, sim, recusa, cancelamento, expiração e resultado vão para `auditoria.jsonl` (só o dono do bot lê). |
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa ter um plano pago do Claude e uma VPS (servidor alugado): confira os preços nos sites oficiais. O bot usa a sua assinatura, sem chave de API nem cobrança por uso, mas cada pedido gasta um pouco do limite do plano.
+
+- **🧠 IA:** O Claude Code ajuda a instalar, participa dos testes das travas e responde a cada pedido seu no Telegram. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O bot fica ligado na VPS, confere se é você, barra comandos perigosos, executa a mudança depois do seu "sim" e anota tudo. Isso não gasta IA.
+- **🔌 Serviço externo:** Só a API de bots do Telegram, que é grátis. Ela leva e traz as mensagens. O kit não usa API de IA paga por uso.
+
+## O que vem no kit
+
+Este kit serve para cuidar da sua VPS pelo celular: você pede no Telegram, a IA consulta o servidor e nada muda sem o seu "sim". Para isso, você recebe:
+
+**As peças principais**
+
+- **[Bot de Telegram](bot.py)**: recebe o seu pedido, passa ao Claude Code no servidor e devolve uma resposta curta no celular.
+- **[Travas de acesso e leitura](bot.py)**: recusa quem não está na lista de donos e só deixa a IA ler o conteúdo dos arquivos da pasta de trabalho.
+- **[Proposta com o seu "sim"](bot.py)**: mostra os comandos exatos e espera o seu "sim"; só então o bot mexe nos arquivos da pasta de trabalho.
+- **[Registro do que aconteceu](bot.py)**: anota pedidos, propostas, aprovações, recusas e resultados num arquivo que fica no seu servidor.
+- **[Instalador](instalar.sh)**: confere o que falta, pede o token (a senha do bot), roda os testes, liga o bot e depois grava você como dono.
+
+**O que vem junto**
+
+- **[52 testes das travas](testes/testar_travas.py)**: confere as travas com segredos falsos e ordens perigosas, numa pasta temporária, e diz o que passou ou falhou.
+- **[Serviço que mantém o bot ligado](systemd/telegram-vps-remoto.service)**: liga o bot de novo se ele cair por erro e limita a memória que ele usa a 2 GB.
+- **[Telegram de mentira](ferramentas/telegram_falso.py)**: imita o Telegram dentro da máquina, para você conversar com o bot em teste sem criar um bot real.
+- **[Modelo de configuração](.env.example)**: explica cada ajuste: token, donos, modelo do Claude, pasta de trabalho e validade do pedido.
+
 ## Instalação técnica
 
 Na VPS, **como usuário comum** (não root):

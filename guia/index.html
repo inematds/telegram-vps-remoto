@@ -157,7 +157,7 @@
   body.light .cer .num{color:var(--txt)}
   .tbl td b{font-family:Sora}
   @media(max-width:600px){.tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-family:Sora;font-size:.82rem}}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -199,7 +199,7 @@
 
 <main>
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em uma frase</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>É um <strong>kit pronto</strong> para você cuidar da sua <strong>VPS</strong> (um servidor alugado na internet, sempre ligado) pelo celular: um bot de <strong>Telegram</strong> que passa os seus pedidos para o <strong>Claude Code</strong> (o Claude em forma de programa que trabalha dentro do servidor), pela assinatura que você já paga. Só você fala com o bot, a IA só lê, e qualquer mudança espera o seu "sim". Um instalador faz tudo e roda 52 testes das travas antes de ligar o bot. Testado no Ubuntu 24.04 (o Linux mais usado em servidor).</p>
   <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Telegram VPS remoto: só você fala, a IA só lê na pasta, proposta e Confirma, dizer não cancela, tudo anotado, testado numa VPS" loading="lazy" style="width:100%;display:block"></figure>
   <div class="card" style="margin-top:22px;border-left:3px solid var(--fill)"><h3>✅ Serve para você se…</h3><ul>
@@ -257,6 +257,56 @@
     <div class="card"><h3>🧱 Não herda nada da máquina</h3><p>Se você já liberou comandos para o Claude Code no servidor, o bot ignora: só valem as travas dele.</p></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>⚠️ O que isto não promete</h3><p>Não faz o Claude acertar tudo: ele pode errar a resposta. O que fica garantido é que ele não muda nada sem passar pela proposta e pelo seu "sim". E o bot cuida da pasta de trabalho, não do servidor inteiro: para mexer em sistema, banco de dados ou outros projetos, continue usando o terminal.</p></div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. Você precisa ter um plano pago do Claude e uma VPS (servidor alugado): confira os preços nos sites oficiais. O bot usa a sua assinatura, sem chave de API nem cobrança por uso, mas cada pedido gasta um pouco do limite do plano.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O Claude Code ajuda a instalar, participa dos testes das travas e responde a cada pedido seu no Telegram. Tudo isso gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>O bot fica ligado na VPS, confere se é você, barra comandos perigosos, executa a mudança depois do seu "sim" e anota tudo. Isso não gasta IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Só a API de bots do Telegram, que é grátis. Ela leva e traz as mensagens. O kit não usa API de IA paga por uso.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Criar o bot no Telegram e guardar o token</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Colar o pedido pronto no Claude Code da VPS, que confere o servidor e guia a instalação</td><td data-l="Quem faz">🧠 Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Conferir se o Claude Code está logado, com uma chamada curta</td><td data-l="Quem faz">🧠 Claude Code, chamado pelo instalador</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">fixo no código</td></tr>
+<tr><td data-l="Etapa">Rodar os 52 testes das travas; 8 deles chamam o Claude</td><td data-l="Quem faz">🧠 Claude Code e programa de testes</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>MODELO</code></td></tr>
+<tr><td data-l="Etapa">Ligar o bot na VPS e gravar você como dono</td><td data-l="Quem faz">⚙️ instalador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Receber e enviar as mensagens</td><td data-l="Quem faz">🔌 API do Telegram</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ler a VPS, responder e propor mudanças a cada pedido</td><td data-l="Quem faz">🧠 Claude Code, chamado pelo bot</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>MODELO</code></td></tr>
+<tr><td data-l="Etapa">Executar a mudança depois do seu "sim" e anotar no registro</td><td data-l="Quem faz">⚙️ bot</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">A variável <code>MODELO</code> fica no arquivo <code>.env</code> da pasta do bot; pedidos longos, muitos pedidos ou um modelo mais forte gastam o limite do plano mais rápido.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para cuidar da sua VPS pelo celular: você pede no Telegram, a IA consulta o servidor e nada muda sem o seu "sim". Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e roda na sua VPS, com Python 3.10 ou mais novo e o Claude Code da assinatura que você já paga.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Bot de Telegram</strong><span>recebe o seu pedido, passa ao Claude Code no servidor e devolve uma resposta curta no celular.</span></div></li>
+<li><div><strong>Travas de acesso e leitura</strong><span>recusa quem não está na lista de donos e só deixa a IA ler o conteúdo dos arquivos da pasta de trabalho.</span></div></li>
+<li><div><strong>Proposta com o seu "sim"</strong><span>mostra os comandos exatos e espera o seu "sim"; só então o bot mexe nos arquivos da pasta de trabalho.</span></div></li>
+<li><div><strong>Registro do que aconteceu</strong><span>anota pedidos, propostas, aprovações, recusas e resultados num arquivo que fica no seu servidor.</span></div></li>
+<li><div><strong>Instalador</strong><span>confere o que falta, pede o token (a senha do bot), roda os testes, liga o bot e depois grava você como dono.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>52 testes das travas</strong><span>confere as travas com segredos falsos e ordens perigosas, numa pasta temporária, e diz o que passou ou falhou.</span></div></li>
+<li><div><strong>Serviço que mantém o bot ligado</strong><span>liga o bot de novo se ele cair por erro e limita a memória que ele usa a 2 GB.</span></div></li>
+<li><div><strong>Telegram de mentira</strong><span>imita o Telegram dentro da máquina, para você conversar com o bot em teste sem criar um bot real.</span></div></li>
+<li><div><strong>Modelo de configuração</strong><span>explica cada ajuste: token, donos, modelo do Claude, pasta de trabalho e validade do pedido.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="comecar"><div class="wrap">

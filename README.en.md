@@ -28,6 +28,33 @@ Guide (what it is, how it works, and how to get started): **https://inematds.git
 | In the owner’s language | The AI replies in the language you write in; only the fixed phrases (“Confirma? (sim/não)” (Confirm? (yes/no)), “Este bot é privado.” (This bot is private.)) stay in Portuguese. |
 | Auditing | Requests, proposals, confirmations, refusals, cancellations, expirations, and results are recorded in `auditoria.jsonl` (only the bot owner can read it). |
 
+## How much it costs
+
+The guide and the kit are free. You need a paid Claude plan and a VPS (a rented server): check the prices on the official websites. The bot uses your subscription, with no API key and no pay-per-use billing, but each request uses up a bit of your plan's limit.
+
+- **🧠 AI:** Claude Code helps you install, takes part in the safety checks, and answers each request you send on Telegram. All of that uses up your plan's limit.
+- **⚙️ Software, no AI:** The bot stays running on the VPS, checks that it's you, blocks dangerous commands, makes the change after your "yes," and logs everything. This doesn't use any AI.
+- **🔌 External service:** Only the Telegram Bot API, which is free. It carries the messages back and forth. The kit doesn't use any pay-per-use AI API.
+
+## What’s in the kit
+
+This kit helps you manage your VPS from your phone: you ask on Telegram, the AI checks the server, and nothing changes without your "yes." Here’s what you get:
+
+**The main pieces**
+
+- **[Telegram bot](bot.py)**: receives your request, passes it to Claude Code on the server, and sends a short reply back to your phone.
+- **[Access and read-only locks](bot.py)**: turns away anyone who isn't on the owner list and only lets the AI read the contents of files in the working folder.
+- **[Proposal with your "yes"](bot.py)**: shows the exact commands and waits for your "yes"; only then does the bot touch the files in the working folder.
+- **[Log of what happened](bot.py)**: records requests, proposals, approvals, rejections, and results in a file that stays on your server.
+- **[Installer](instalar.sh)**: checks what's missing, asks for the token (the bot's password), runs the checks, starts the bot, and then saves you as the owner.
+
+**What's included**
+
+- **[52 safety checks](testes/testar_travas.py)**: tests the locks with fake secrets and dangerous commands, in a temporary folder, and tells you what passed or failed.
+- **[Service that keeps the bot running](systemd/telegram-vps-remoto.service)**: restarts the bot if it crashes from an error and limits the memory it uses to 2 GB.
+- **[Fake Telegram](ferramentas/telegram_falso.py)**: imitates Telegram inside the machine, so you can chat with the bot in test mode without creating a real bot.
+- **[Configuration template](.env.example)**: explains each setting: token, owners, Claude model, working folder, and request expiration.
+
 ## Technical installation
 
 On the VPS, **as a regular user** (not root):
